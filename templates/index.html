@@ -1,0 +1,27 @@
+<h1>Smart Resume Analyzer</h1>
+<link rel="stylesheet" href="/static/style.css">
+
+<p>Upload your resume to get AI-based feedback.</p>
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+
+    <label for="resume">Upload Resume:</label>
+
+    <input type="file" id="resume" name="resume"
+           accept=".pdf,.docx" required>
+
+    <button type="submit">Analyze Resume</button>
+
+    <label for="role">Select Target Job Role</label>
+
+<select name="role" id="role" required>
+    <option value="">Choose a job role</option>
+    <option value="Data Analyst">Data Analyst</option>
+<option value="Web Developer">Web Developer</option>
+<option value="AI Engineer">AI Engineer</option>
+<option value="Cloud Engineer">Cloud Engineer</option>
+</select>
+
+<br><br>
+
+</form>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analysis History</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #2563eb;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Analysis History</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Job Role</th>
+            <th>Resume Score</th>
+            <th>ATS Score</th>
+            <th>Date and Time (UTC)</th>
+        </tr>
+
+        {% for record in records %}
+        <tr>
+            <td>{{ record.id }}</td>
+            <td>{{ record.role }}</td>
+            <td>{{ record.resume_score }}/100</td>
+            <td>{{ record.ats_score }}%</td>
+            <td>{{ record.created_at }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5">No analysis records yet.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

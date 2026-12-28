@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Results</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .dashboard {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .scores {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000015;
+            text-align: left;
+        }
+
+        .scores .card {
+            flex: 1;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        progress {
+            width: 100%;
+            height: 18px;
+            accent-color: #2563eb;
+        }
+
+        .matched {
+            color: #16a34a;
+        }
+
+        .missing {
+            color: #dc2626;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        li {
+            margin: 10px 0;
+        }
+        @media print {
+    .back-button {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .dashboard {
+        margin: 0;
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Resume Analysis Results</h1>
+    <p>Target Role: <strong>{{ role }}</strong></p>
+
+    <div class="scores">
+
+        <div class="card">
+            <h2>Resume Score</h2>
+            <div class="score">{{ resume_score }}/100</div>
+            <progress value="{{ resume_score }}" max="100"></progress>
+        </div>
+
+        <div class="card">
+            <h2>ATS Keyword Score</h2>
+            <div class="score">{{ score }}%</div>
+            <progress value="{{ score }}" max="100"></progress>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2 class="matched">Matched Skills</h2>
+        <ul>
+            {% for skill in matched %}
+                <li>{{ skill }}</li>
+            {% else %}
+                <li>No matching skills detected.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 class="missing">Missing Keywords</h2>
+        <ul>
+            {% for skill in missing %}
+                <li>{{ skill }}</li>
+            {% else %}
+                <li>All target keywords detected.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Improvement Suggestions</h2>
+        <ul>
+            {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+            {% else %}
+                <li>No additional suggestions.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <p>Scores are rule-based estimates, not official ATS ratings.</p>
+
+    <a href="/" class="back-button">
+        Analyze Another Resume
+    </a>
+    <a href="/history" class="back-button">
+    View History
+</a>
+<button class="back-button" onclick="window.print()">
+    Save Report as PDF
+</button
+</div>
+
+</body>
+</html>
