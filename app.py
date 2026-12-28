@@ -150,8 +150,7 @@ def upload():
 
 @app.route("/history")
 def history():
-    records = get_history()
-    return render_template("history.html", records=records)
+    return "History is temporarily disabled.", 403
 
 if __name__ == "__main__":
     app.run()
